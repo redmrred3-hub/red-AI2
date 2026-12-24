@@ -41,3 +41,12 @@ To install in Blender:
 4. In the 3D View, press **N** and open the **RED AI** tab.
 
 The add-on runs inside Blender and does not require Kaggle or a local AI model for these scene operations. Hunyuan inference remains a separate Kaggle stage.
+
+
+## Hunyuan3D-2.1 shape adapter
+A first local-checkpoint adapter is available at `redai/hunyuan/engine.py`. It accepts a reference image and exports a shape-only GLB. It does not download weights, does not generate texture maps, and does not claim text-to-3D. The official Hunyuan source tree must be present at `HUNYUAN_SOURCE`; mounted model files are discovered under `HUNYUAN_DATASET`.
+
+Example (after installing the official Hunyuan source and dependencies):
+```bash
+python scripts/generate_shape.py --image /kaggle/working/input/reference.png --output /kaggle/working/RED_AI2/output/model.glb
+```
