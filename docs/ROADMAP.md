@@ -3,6 +3,7 @@
 ## Foundation
 - [x] Define separate brain, Hunyuan, Blender, and Kaggle responsibilities.
 - [x] Add safe JSON worker and allow-listed Blender actions for inspection, GLB import/export, transforms, UV smart projection, basic Principled materials, save, and preview render.
+- [x] Add a native Blender 5.3.1 sidebar add-on with visual GLB import, UV, Principled material, and export controls (code added; runtime test pending).
 - [x] Add Kaggle mount preflight.
 - [ ] Run the preflight in the user's Kaggle notebook and inspect the actual Blender dataset archive.
 - [ ] Verify Blender 5.3.1 executable and shared-library dependencies.
