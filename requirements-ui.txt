@@ -1,0 +1,2 @@
+# Optional only; the core engine does not require Gradio.
+gradio>=5.0,<6
