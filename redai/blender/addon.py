@@ -44,6 +44,33 @@ class REDAI_OT_import_glb(Operator):
         context.window_manager.fileselect_add(self)
         return {"RUNNING_MODAL"}
 
+
+class REDAI_OT_analyze_meshes(Operator):
+    bl_idname = "red_ai.analyze_meshes"
+    bl_label = "Analyze Selected Meshes"
+    bl_description = "Report mesh topology counts, UV availability, materials, and non-manifold edges"
+    def execute(self, context):
+        import bmesh
+        meshes = [o for o in context.selected_objects if o.type == "MESH"]
+        if not meshes:
+            self.report({"WARNING"}, "Select at least one mesh object")
+            return {"CANCELLED"}
+        reports = []
+        for obj in meshes:
+            bm = bmesh.new()
+            bm.from_mesh(obj.data)
+            non_manifold = sum(1 for edge in bm.edges if not edge.is_manifold)
+            reports.append(
+                f"{obj.name}: V{len(obj.data.vertices)} F{len(obj.data.polygons)} "
+                f"nonmanifold={non_manifold} UV={len(obj.data.uv_layers)} "
+                f"materials={len(obj.data.materials)}"
+            )
+            bm.free()
+        summary = " | ".join(reports)
+        print("[RED AI mesh analysis] " + summary)
+        self.report({"INFO"}, summary[:240])
+        return {"FINISHED"}
+
 class REDAI_OT_generate_uv(Operator):
     bl_idname = "red_ai.generate_uv"
     bl_label = "Generate UVs"
@@ -137,6 +164,7 @@ class REDAI_PT_main(Panel):
         col.operator("red_ai.import_glb", icon="IMPORT")
         layout.separator()
         layout.label(text="Mesh preparation")
+        layout.operator("red_ai.analyze_meshes", icon="VIEWZOOM")
         layout.prop(s, "island_margin")
         layout.operator("red_ai.generate_uv", icon="UV")
         layout.separator()
@@ -152,7 +180,7 @@ class REDAI_PT_main(Panel):
         layout.operator("red_ai.export_glb", icon="EXPORT")
 
 _CLASSES = (
-    REDAISettings, REDAI_OT_import_glb, REDAI_OT_generate_uv,
+    REDAISettings, REDAI_OT_import_glb, REDAI_OT_analyze_meshes, REDAI_OT_generate_uv,
     REDAI_OT_make_material, REDAI_OT_export_glb, REDAI_PT_main,
 )
 
