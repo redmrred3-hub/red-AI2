@@ -50,3 +50,26 @@ Example (after installing the official Hunyuan source and dependencies):
 ```bash
 python scripts/generate_shape.py --image /kaggle/working/input/reference.png --output /kaggle/working/RED_AI2/output/model.glb
 ```
+
+
+## Optional Kaggle browser interface
+The optional Gradio interface is an image-to-shape front end:
+
+```bash
+python -m pip install -r requirements-ui.txt
+python -m redai.web.app
+```
+
+In Kaggle, expose the app using the notebook's supported port/proxy controls. The UI returns an untextured GLB and a generation report. It loads Hunyuan when a request is submitted and does not keep a second copy of the model resident. It requires the official Hunyuan source tree and the local shape checkpoint to be configured first.
+
+## Kaggle setup and diagnostics
+```bash
+python scripts/kaggle_setup.py
+python scripts/kaggle_preflight.py
+```
+
+The setup helper creates workspace folders only. To clone the official Hunyuan source code (not model weights), run:
+```bash
+python scripts/kaggle_setup.py --clone-source
+```
+No setup command modifies Kaggle input datasets, downloads model weights, or installs the full Hunyuan dependency stack automatically. Review the upstream installation instructions before installing its GPU-specific dependencies.
