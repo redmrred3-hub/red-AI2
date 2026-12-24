@@ -9,7 +9,7 @@
 - [ ] Verify Blender 5.3.1 executable and shared-library dependencies.
 
 ## Hunyuan3D-2.1
-- [ ] Port the working image-to-3D adapter from the original REDAI codebase.
+- [x] Add a standalone local-checkpoint image-to-shape adapter and CLI (runtime compatibility/inference still needs Kaggle verification).
 - [ ] Verify mounted shape checkpoint/config paths and generate a real GLB on Kaggle.
 - [ ] Add text-to-image as a separately labeled upstream stage; the shape model alone is image-conditioned.
 
