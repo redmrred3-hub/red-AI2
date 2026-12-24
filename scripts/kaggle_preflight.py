@@ -1,7 +1,9 @@
 """Inspect Kaggle runtime and mounted dataset candidates; does not download weights."""
 import os
 import shutil
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from redai.config import Settings
 
 def main():
