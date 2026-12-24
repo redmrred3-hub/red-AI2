@@ -29,3 +29,15 @@ python scripts/kaggle_preflight.py
 ```
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/ROADMAP.md](docs/ROADMAP.md). A capability is complete only after a real Kaggle run, output inspection, and a reproducible test.
+
+
+## Visual Blender panel (new)
+The repository now includes `redai/blender/addon.py`, a native Blender 5.3.1 sidebar add-on. It provides a visual RED AI panel for GLB import, selected-mesh UV generation, Principled material creation/assignment, and GLB export. It is a first usable UI slice, not the complete AI planner or full production toolchain.
+
+To install in Blender:
+1. Open **Edit → Preferences → Add-ons → Install from Disk**.
+2. Select `redai/blender/addon.py`.
+3. Enable **RED AI 3D Maker**.
+4. In the 3D View, press **N** and open the **RED AI** tab.
+
+The add-on runs inside Blender and does not require Kaggle or a local AI model for these scene operations. Hunyuan inference remains a separate Kaggle stage.
